@@ -153,6 +153,9 @@ jobs:
     with:
       template-ref: main
       dry-run: ${{ inputs.dry-run == true }}
+      # Set the repository variable TEMPLATE_SYNC_AUTOMERGE to `false` to merge every
+      # sync PR by hand.
+      automerge: ${{ vars.TEMPLATE_SYNC_AUTOMERGE != 'false' }}
       # Paths to exclude from syncing. An entry names one file or one directory,
       # and a directory entry covers every file under it.
       #
