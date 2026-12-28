@@ -108,23 +108,8 @@ fi
 # Tool installation (optional - warn on failure)
 #######################################
 
-<<<<<<< local
 echo "Installing tools..."
 
-# Install shfmt for shell script formatting
-webi_install_if_missing shfmt
-
-# Install GitHub CLI for PR workflows
-webi_install_if_missing gh
-||||||| base
-# Install tools quietly — only warn on failure (versions pinned for supply-chain safety)
-webi_install_if_missing shfmt shfmt@3
-webi_install_if_missing gh gh@2
-webi_install_if_missing jq jq@1.7
-if ! command -v shellcheck &>/dev/null && is_root; then
-  { apt-get update -qq && apt-get install -y -qq shellcheck; } || warn "Failed to install shellcheck"
-fi
-=======
 # Install tools quietly — only warn on failure (versions pinned for supply-chain safety)
 webi_install_if_missing shfmt shfmt@3
 webi_install_if_missing gh gh@2
@@ -135,7 +120,6 @@ if ! command -v shellcheck &>/dev/null && is_root; then
   # pre-commit hook's rev, not this fallback binary.
   { apt-get update -qq && apt-get install -y -qq shellcheck; } || warn "Failed to install shellcheck"
 fi
->>>>>>> template
 
 # Install jq for JSON processing (used by hooks)
 webi_install_if_missing jq
@@ -154,16 +138,6 @@ fi
 cd "$PROJECT_DIR" || exit 1
 git config core.hooksPath .hooks
 
-<<<<<<< local
-||||||| base
-# Pre-fetch the base branch so diffs against $CLAUDE_CODE_BASE_REF work
-# immediately (e.g. when creating PRs). Failure is non-fatal.
-if [[ -n "${CLAUDE_CODE_BASE_REF:-}" ]]; then
-  git fetch origin "$CLAUDE_CODE_BASE_REF" --quiet 2>/dev/null ||
-    warn "Failed to fetch base branch $CLAUDE_CODE_BASE_REF"
-fi
-
-=======
 # Pre-fetch the base branch so diffs against $CLAUDE_CODE_BASE_REF work
 # immediately (e.g. when creating PRs). Failure is non-fatal.
 if [[ -n "${CLAUDE_CODE_BASE_REF:-}" ]]; then
@@ -171,7 +145,6 @@ if [[ -n "${CLAUDE_CODE_BASE_REF:-}" ]]; then
     warn "Failed to fetch base branch $CLAUDE_CODE_BASE_REF"
 fi
 
->>>>>>> template
 #######################################
 # Syntax-aware merges (mergiraf)
 #######################################
